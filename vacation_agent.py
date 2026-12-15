@@ -76,15 +76,19 @@ def find_hotel_videos(state: AgentState):
     video_map = {}
     for hotel in state["plan"]["hotels"]:
         res = tavily.search(
-            query=f"site:https://youtube.com {hotel['name']} hotel room tour",
-            max_results=1
+            query=f"{hotel['name']} hotel room tour youtube",
+            include_domains=["youtube.com", "youtu.be"],
+            max_results=3
         )
-        results = res.get("results", [])
-        if results and "https://youtube.com" in results[0]["url"]:
-            video_map[hotel["name"]] = results[0]["url"]
-        else:
-            video_map[hotel["name"]] = ""
+        found_url = ""
+        for r in res.get("results", []):
+            url = r.get("url", "")
+            if "watch?v=" in url or "youtu.be/" in url:
+                found_url = url
+                break
+        video_map[hotel["name"]] = found_url
     return {"videos": video_map}
+
 
 
 # 6. Node 4: Build Interactive HTML Brochure
