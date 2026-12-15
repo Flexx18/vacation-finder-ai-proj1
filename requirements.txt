@@ -1,0 +1,6 @@
+streamlit
+langgraph
+langchain-google-genai
+tavily-python
+yt-dlp
+pydantic
